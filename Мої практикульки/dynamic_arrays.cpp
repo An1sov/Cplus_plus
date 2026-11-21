@@ -1,4 +1,12 @@
-﻿//Сума мінімальних елементів кожного стовпця (динаміка)
+﻿/*Зміст:
+9   - Сума мінімальних елементів кожного стовпця(динаміка)
+69  - Рахунок монотонних стовпців масиву (динаміка)
+183 - Обмін рядків із min та max елементами (динаміка + функції)
+282 - Блоковий перенос чвертей матриці (динаміка + функції)
+
+*/
+
+//Сума мінімальних елементів кожного стовпця (динаміка)
 /*
 //Дано натуральні числа m, n ( 10 , n*m ) і дійсну матрицю розміру m×n.
 //Знайти суму найменших значень елементів її стовпців.
@@ -172,7 +180,7 @@ int main() {
 }
 */
 
-//Обмін рядків із min та max елементами (динаміка)
+//Обмін рядків із min та max елементами (динаміка + функції)
 /*
 // Описати функцію, що виконує обмін рядків з номерами k1 і k2 
 // у дійсній матриці розміром m * n. Використовуючи цю функцію, 
@@ -271,4 +279,132 @@ void swapRows(double** array, int& n, int& k1, int& k2) {
 }
 */
 
-//
+//Блоковий перенос чвертей матриці (динаміка + функції)
+/*
+//Описати та використати в програмі функцію для блокового переносу 
+//частин прямокутного квадратного масиву з парними розмірами відповідно 
+//до схем, наведених на рис. 4.1, а–в.  
+// Додатки -> 2.3 Масиви даних-1795294219375.webp
+
+#include <iostream>
+#include <Windows.h>
+#include <conio.h>
+#include <time.h>
+using namespace std;
+
+void coutArray(double**, int, int);
+
+void swapA(double**, int, int);
+void swapB(double**, int, int);
+void swapV(double**, int, int);
+
+int main() {
+	SetConsoleCP(1251);
+	SetConsoleOutputCP(1251);
+	srand(time(NULL)); // для рандома
+
+	int m, n;
+	cout << "Введіть розмір дійсного прямокутного кв. масиву з парними розмірами:\n";
+	cout << "m: ";
+	cin >> m;
+	cout << "n: ";
+	cin >> n;
+	if (m % 2 != 0 || n % 2 != 0) {
+		cout << "Помилка: розміри матриці мають бути парними!\n";
+		_getch();
+		return 0;
+	}
+
+	double** array = new double* [m];
+	for (int i = 0; i < m; i++) {
+		array[i] = new double[n];
+	}
+
+	for (int i = 0; i < m; i++) {
+		for (int j = 0; j < n; j++) {
+			array[i][j] = rand() % 100 - 30;
+			//cout << "Введіть a[" << i << "][" << j << "]: ";
+			//cin >> array[i][j];
+			cout << "a[" << i << j << "]  " << array[i][j] << '\t';
+		}
+		cout << endl;
+	}
+
+	// схеми переносу
+	char vybir;
+	cout << "\nОберіть схему (а, б, в): ";
+	cin >> vybir;
+	switch (vybir) {
+		case('а'):
+			swapA(array, m, n);
+			coutArray(array, m, n);break;
+		case('б'):
+			swapB(array, m, n);
+			coutArray(array, m, n);break;
+		case('в'):
+			swapV(array, m, n);
+			coutArray(array, m, n);break;
+		default: cout << "Щось пішло не так";
+	}
+
+	for (int i = 0; i < m; i++)
+		delete[] array[i];
+	delete[] array;
+
+	_getch();
+	return 0;
+}
+
+void coutArray(double** array, int m, int n) { // функ виводу матриці
+	for (int i = 0; i < m; i++) {
+		for (int j = 0; j < n; j++) {
+			cout << "a[" << i << j << "]  " << array[i][j] << '\t';
+		}
+		cout << endl;
+	}
+}
+
+void swapA(double** array, int m, int n) {  // схема А
+	int halfM = m / 2, halfN = n / 2;
+	for (int i = 0; i < halfM; i++) {
+		for (int j = 0; j < halfN; j++) {
+			
+			double temp = array[i][j + halfN];
+			array[i][j + halfN] = array[i][j];
+			array[i][j] = array[i + halfM][j]; 
+			array[i + halfM][j] = array[i + halfM][j + halfN];
+			array[i + halfM][j + halfN] = temp;
+		}
+	}
+}
+
+void swapB(double** array, int m, int n) {  // схема Б
+	int halfM = m / 2, halfN = n / 2;
+	for (int i = 0; i < halfM; i++) {
+		for (int j = 0; j < halfN; j++) {
+
+			double temp = array[i][j];
+			array[i][j] = array[i + halfM][j + halfN];
+			array[i + halfM][j + halfN] = temp;
+
+			temp = array[i + halfM][j];
+			array[i + halfM][j] = array[i][j + halfN];
+			array[i][j + halfN] = temp;
+		}
+	}
+}
+
+void swapV(double** array, int m, int n) {  // схема В
+	int halfM = m / 2, halfN = n / 2;
+	for (int i = 0; i < halfM; i++) {
+		for (int j = 0; j < halfN; j++) {
+
+			double temp = array[i][j];
+			array[i][j] = array[i][j + halfN];
+			array[i][j + halfN] = array[i + halfM][j + halfN];
+			array[i + halfM][j + halfN] = array[i + halfM][j];
+			array[i + halfM][j] = temp;
+		}
+	}
+}
+*/
