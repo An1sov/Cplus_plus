@@ -1,7 +1,7 @@
 ﻿﻿/*Зміст:  Якщо виникає помилка при запуску завдання -> зверху все закоментувати '//' або видалити код з верху!
 10   - Вибірка елементів матриці за простим добутком індексів (динаміка + функції)
 120  - Обмін min та max елементів із простою сумою індексів (динаміка + функції + посилання)
-
+247  - Обмін рядків матриці з min та max сумою через вказівники (динаміка + функції + вказівники)
 
 
 
@@ -241,5 +241,115 @@ void swapMinMax(int** arrayA, int minI, int maxI, int minJ, int maxJ) {
 	int poch = arrayA[minI][minJ];
 	arrayA[minI][minJ] = arrayA[maxI][maxJ];
 	arrayA[maxI][maxJ] = poch;
+}
+*/
+
+//Обмін рядків матриці з min та max сумою через вказівники (динаміка + функції + вказівники)
+/*
+//Ввести натуральні числа n та m(n > 0, m > 0) із перевіркою коректності введення.
+//Створити динамічну матрицю цілих чисел розміром n*m, заповнити її випадковими цілими
+//числами з діапазону [-50; 20] та вивести на екран(разом із сумою 
+//кожного рядка — так одразу легше перевіряти результат). Знайти індекси рядків із мінімальною 
+//та максимальною сумою елементів і поміняти ці два рядки місцями не поелементно, 
+//а обміном вказівників на рядки. Вивести знайдені номери рядків, їхні суми та результуючу матрицю.
+
+#include <iostream>
+#include <Windows.h>
+#include <conio.h>
+#include <time.h>
+using namespace std;
+
+void findMinMaxSumN(int**, int, int, int*, int*, int*, int*);
+void swapArray(int**, int, int, int);
+void arrayOut(int**, int, int);
+
+int main() {
+	SetConsoleCP(1251);
+	SetConsoleOutputCP(1251);
+	srand((unsigned)time(NULL));
+
+	int n, m;
+	cout << "Введіть натуральне значення n та m: ";
+	cin >> n >> m;
+	while (n <= 0) {
+		cout << "Введіть НАТУРАЛЬНЕ (n > 0) n: ";
+		cin >> n;
+	}
+	while (m <= 0) {
+		cout << "Введіть НАТУРАЛЬНЕ (m > 0) m: ";
+		cin >> m;
+	}
+
+	int** arrayA = new int* [n];
+	for (int i = 0; i < n; i++)
+		arrayA[i] = new int[m];
+
+	
+	for (int i = 0; i < n; i++) {
+		int sumN = 0;
+		for (int j = 0; j < m; j++) {
+			arrayA[i][j] = rand() % 71 - 50;
+			cout << "a[" << i << "][" << j << "] " << ' ' << arrayA[i][j] << '\t';
+			sumN += arrayA[i][j];
+		}
+		cout << "Сума рядка: " << sumN;
+		cout << endl;
+	}
+
+	int minSumN, maxSumN, minI, maxI;
+
+	findMinMaxSumN(arrayA, n, m, &minSumN, &maxSumN, &minI, &maxI);
+	cout << "Мінімальна сума елементів рядка: " << minSumN << " рядок #" << minI << endl;
+	cout << "Максимальна сума елементів рядка: " << maxSumN << " рядок #" << maxI << endl;
+
+	swapArray(arrayA, m, minI, maxI);
+	arrayOut(arrayA, n, m);
+
+	for (int i = 0; i < n; i++)
+		delete[] arrayA[i];
+	delete[] arrayA;
+
+	_getch();
+	return 0;
+}
+
+void findMinMaxSumN(int** arrayA, int n, int m, int* minSumN, int* maxSumN, int* minI, int* maxI) {
+	bool found = false;
+	for (int i = 0; i < n; i++) {
+		int sumN = 0;
+		for (int j = 0; j < m; j++) {
+			sumN += arrayA[i][j];
+		}
+		if (found == false) {
+			*minSumN = sumN;
+			*maxSumN = sumN;
+			*minI = i;
+			*maxI = i;
+			found = true;
+		}else if (*minSumN > sumN) {
+			*minSumN = sumN;
+			*minI = i;
+		}else if (*maxSumN < sumN) {
+			*maxSumN = sumN;
+			*maxI = i;
+		}
+	}
+}
+
+void swapArray(int** arrayA, int m, int minI, int maxI) {
+	int* temp = arrayA[minI];
+	arrayA[minI] = arrayA[maxI];
+	arrayA[maxI] = temp;
+
+}
+
+void arrayOut(int** arrayA, int n, int m) {
+	for (int i = 0; i < n; i++) {
+		for (int j = 0; j < m; j++) {
+			cout << "a[" << i << "][" << j << "] " << ' ' << arrayA[i][j] << '\t';
+		}
+		cout << "Рядок #" << i;
+		cout << endl;
+	}
 }
 */
