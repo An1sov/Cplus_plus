@@ -3,7 +3,7 @@
 120  - Обмін min та max елементів із простою сумою індексів (динаміка + функції + посилання)
 247  - Обмін рядків матриці з min та max сумою через вказівники (динаміка + функції + вказівники)
 357  - Формування нової матриці B за умовою !! + суми по стовпцях (динаміка + функції + вказівники/посилання)
-
+499  - Видалення рядка з максимальним елементом (динаміка + функції + вказівники/посилання)
 
 */
 
@@ -355,7 +355,7 @@ void arrayOut(int** arrayA, int n, int m) {
 */
 
 //Формування нової матриці B за умовою + суми по стовпцях (динаміка + функції + вказівники/посилання)
-/**/
+/*
 //Ввести натуральні числа n та m (n > 0, m > 0) із перевіркою коректності введення. 
 //Створити динамічну матрицю цілих чисел A розміром n * m, заповнити її випадковими 
 //цілими числами з діапазону [-20; 20] та вивести на екран.
@@ -492,5 +492,101 @@ void SumColB(int** arrayB, int* arrayColSums, int n, int m) {
 			sum += arrayB[i][j];
 		}
 		arrayColSums[j] = sum;
+	}
+}
+*/
+
+//Видалення рядка з максимальним елементом (динаміка + функції + вказівники/посилання)
+/**/
+//Ввести натуральні числа n та m (n > 0, m > 0) із перевіркою коректності введення.
+//Створити динамічну матрицю цілих чисел розміром n * m, заповнити її випадковими цілими
+//числами з діапазону [-50; 50] та вивести на екран.
+// 1)Знайти максимальний елемент матриці та номер рядка, у якому він знаходиться
+// (якщо однакових максимумів кілька — взяти перший знайдений).
+// 2)Видалити цей рядок із динамічної матриці (звільнивши пам'ять самого рядка,
+// зсунувши вказівники на наступні рядки вгору та зменшивши n на 1).
+#include <iostream>
+#include <Windows.h>
+#include <conio.h>
+#include <time.h>
+using namespace std;
+
+void vyvidArray(int**, int, int);
+void findMax(int**, int, int, int*, int*);
+
+int main() {
+	SetConsoleCP(1251);
+	SetConsoleOutputCP(1251);
+	srand((unsigned)time(NULL));
+
+	int n, m;
+	cout << "Введіть натуральні числа n та m: ";
+	cin >> n >> m;
+	while (n <= 0) {
+		cout << "Знову введіть натуральне n (n > 0): ";
+		cin >> n;
+	}
+	while (m <= 0) {
+		cout << "Знову введіть натуральне m (m > 0): ";
+		cin >> m;
+	}
+
+	int** arrayA = new int* [n];
+	for (int i = 0; i < n; i++)
+		arrayA[i] = new int[m];
+
+	for (int i = 0; i < n; i++)
+		for (int j = 0; j < m; j++)
+			arrayA[i][j] = rand() % 101 - 50;
+	vyvidArray(arrayA, n, m);
+	int max, rowN;
+	findMax(arrayA, n, m, &max, &rowN);
+	cout << "Максимальний елемент матриці: " << max << ' ' << "рядок #" << rowN << endl;
+
+	
+	delete[] arrayA[rowN];
+	for (int i = rowN; i < n - 1; i++) {
+		arrayA[i] = arrayA[i + 1];
+	}
+
+	n--;
+	if (n > 0) {
+		vyvidArray(arrayA, n, m);
+	}
+	else {
+		cout << "Матриця стала порожньою." << endl;
+	}
+
+	for (int i = 0; i < n; i++)
+		delete[] arrayA[i];
+	delete[] arrayA;
+
+	_getch();
+	return 0;
+}
+
+void vyvidArray(int** array, int n, int m) {
+	for (int i = 0; i < n; i++) {
+		for (int j = 0; j < m; j++) {
+			cout << "el[" << i << "][" << j << "] " << ' ' << array[i][j] << '\t';
+		}
+		cout << endl;
+	}
+}
+
+void findMax(int** arrayA, int n, int m, int* max, int* rowN) {
+	bool f = false;
+	for (int i = 0; i < n; i++) {
+		for (int j = 0; j < m; j++) {
+			if (f == false){
+				*rowN = i;
+				*max = arrayA[i][j];
+				f = true;
+			}
+			if (*max < arrayA[i][j]) {
+				*rowN = i;
+				*max = arrayA[i][j];
+			}
+		}
 	}
 }
