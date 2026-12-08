@@ -4,7 +4,7 @@
 247  - Обмін рядків матриці з min та max сумою через вказівники (динаміка + функції + вказівники)
 357  - Формування нової матриці B за умовою !! + суми по стовпцях (динаміка + функції + вказівники/посилання)
 499  - Видалення рядка з максимальним елементом (динаміка + функції + вказівники/посилання)
-
+595  - Пошук і обмін стовпців із мінімальною та максимальною сумою в дійсній матриці (double**)
 */
 
 //Вибірка елементів матриці за простим добутком індексів (динаміка + функції)
@@ -497,7 +497,7 @@ void SumColB(int** arrayB, int* arrayColSums, int n, int m) {
 */
 
 //Видалення рядка з максимальним елементом (динаміка + функції + вказівники/посилання)
-/**/
+/*
 //Ввести натуральні числа n та m (n > 0, m > 0) із перевіркою коректності введення.
 //Створити динамічну матрицю цілих чисел розміром n * m, заповнити її випадковими цілими
 //числами з діапазону [-50; 50] та вивести на екран.
@@ -590,3 +590,124 @@ void findMax(int** arrayA, int n, int m, int* max, int* rowN) {
 		}
 	}
 }
+*/
+
+//Пошук і обмін стовпців із мінімальною та максимальною сумою в дійсній матриці (double**)
+/*
+//Ввести натуральні числа m (рядки) та n (стовпці) із перевіркою (m > 0, n > 0). 
+//Створити динамічну дійсну матрицю A розміром m * n, заповнити її випадковими
+//дійсними числами та вивести на екран.
+// 1)Описати функцію, що обчислює й повертає суму елементів k-го стовпця 
+// дійсної матриці.Використовуючи цю функцію, знайти номери стовпців із 
+// мінімальною та максимальною сумою елементів (а також самі ці суми).
+// 2)Використовуючи цю функцію, знайти номери стовпців із мінімальною та максимальною сумою елементів (а також самі ці суми).
+// 3)Поміняти знайдені стовпці місцями(без std::swap).
+
+#include <iostream>
+#include <Windows.h>
+#include <conio.h>
+#include <time.h>
+using namespace std;
+
+void vyvid(double**, int, int);
+void sumColEl(double**, int, int, double&, double&, int&, int&);
+void swapArray(double**, int, int, int);
+
+int main() {
+	SetConsoleCP(1251);
+	SetConsoleOutputCP(1251);
+	srand((unsigned)time(NULL));
+
+	int m, n;
+	cout << "Введіть натуральні числа m та n: ";
+	cin >> m >> n;
+	while (m <= 0) {
+		cout << "Заново введіть натуральне число m: ";
+		cin >> m;
+	}
+	while (n <= 0) {
+		cout << "Заново введіть натуральне число n: ";
+		cin >> n;
+	}
+
+	double** arrayA = new double* [m];
+	for (int i = 0; i < m; i++)
+		arrayA[i] = new double[n];
+
+	for (int i = 0; i < m; i++) {
+		for (int j = 0; j < n; j++) {
+			arrayA[i][j] = (rand() % 101 - 50)/5.0;
+		}
+	}
+	vyvid(arrayA, m, n);
+
+	double minSum, maxSum;
+	int minCol, maxCol;
+
+	sumColEl(arrayA, m, n, minSum, maxSum, minCol, maxCol);
+	if (minCol == maxCol) {
+		cout << "В цьому випадку немає cтовпеця з мінімальною/максимальною сумою елем." << endl;
+		cout << "Поміняти знайдені стовпці місцями НЕ ВИЙДЕ" << endl;
+	}
+	else {
+		cout << minCol << ' ' << "cтовпець з мінімальною сумою елем.: " << minSum << endl;
+		cout << maxCol << ' ' << "cтовпець з максимальною сумою елем.: " << maxSum << endl;
+
+		swapArray(arrayA, m, minCol, maxCol);
+		cout << "\nРезультат: " << endl;
+		vyvid(arrayA, m, n);
+	}
+
+	for (int i = 0; i < m; i++)
+		delete[] arrayA[i];
+	delete[] arrayA;
+
+	_getch();
+	return 0;
+
+}
+
+void vyvid(double** arrayA, int m, int n) {
+	for (int i = 0; i < m; i++) {
+		for (int j = 0; j < n; j++) {
+			cout << "a[" << i << "][" << j << "] " << ' ' << arrayA[i][j] << '\t';
+		}
+		cout << endl;
+	}
+}
+
+void sumColEl(double** arrayA, int m, int n, double& minSum, double& maxSum, int& minCol, int& maxCol) {
+	bool found = false;
+	for (int j = 0; j < n; j++) {
+		double sumCol = 0;
+		for (int i = 0; i < m; i++) {
+			sumCol += arrayA[i][j];
+		}
+		if (found == false) {
+			minSum = sumCol;
+			maxSum = sumCol;
+			minCol = maxCol = j;
+			found = true;
+		}
+		else {
+			if (minSum > sumCol) {
+				minSum = sumCol;
+				minCol = j;
+			}
+			if (maxSum < sumCol) {
+				maxSum = sumCol;
+				maxCol = j;
+			}
+		}
+		cout << "Сума елементів " << j << "-го стовпчика" << ' ' << sumCol << endl;	
+	}
+}
+
+void swapArray(double** arrayA, int m, int minCol, int maxCol) {
+	for (int i = 0; i < m; i++) {
+		double temp = arrayA[i][minCol];
+		arrayA[i][minCol] = arrayA[i][maxCol];
+		arrayA[i][maxCol] = temp;
+	}
+}
+*/
